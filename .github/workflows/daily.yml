@@ -1,7 +1,8 @@
 name: Daily YouTube Upload
 
-# Runs every day at 14:00 UTC (15:00 Morocco, UTC+1) to build each channel's video
-# and upload it as scheduled at 18:00 Africa/Casablanca (YouTube publishes it alone).
+# Runs every day at 14:00 UTC (15:00 Morocco) to paint, render and upload each channel's
+# video as scheduled: 18:00 ch1, 18:10 ch2, 18:20 ch3 Africa/Casablanca (YouTube publishes alone).
+# Everything is generated from scratch in code (no stock footage, no external image API).
 on:
   schedule:
     - cron: '0 14 * * *'
@@ -81,8 +82,6 @@ jobs:
           fi
 
       - name: Run pipeline
-        env:
-          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
         run: |
           if [ "${{ needs.prepare.outputs.test }}" = "true" ]; then
             python daily.py --channel ${{ matrix.channel }} --test

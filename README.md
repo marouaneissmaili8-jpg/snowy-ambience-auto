@@ -1,43 +1,61 @@
 # Snowy Ambience Auto
 
-Bot YouTube 100 % automatique **sans aucune banque d'images** : chaque jour, pour
-chaque chaîne, il **génère de zéro** une vidéo d'ambiance cozy de 3 h (scène
-hivernale AI unique + animation douce), un son calme distinct (feu de cheminée
-doux + nappe ambiante), une miniature photo brute sans texte, et la publie à
-**18:00 (Africa/Casablanca)** via YouTube.
+Bot YouTube 100 % automatique **sans banque d'images et sans API d'images** :
+chaque jour, pour chaque chaîne, il **peint et anime de zéro** une scène cozy
+hivernale (code Python + ffmpeg uniquement), fabrique un son calme original
+(feu doux + nappe ambiante), génère une miniature photo brute sans texte, et
+publie la vidéo à l'heure du créneau de la chaîne via YouTube.
+
+## Les 3 chaînes
+
+| # | Chaîne | Thème | Publication (Africa/Casablanca) |
+|---|---|---|---|
+| 1 | Snowy Hearth Ambience | chambre de cabane enneigée | **18:00** |
+| 2 | Kiro Tapes | salon de cabane enneigée | **18:10** |
+| 3 | Blush & Hearth | coin lecture / fenêtre enneigée | **18:20** |
+
+Durées : rotation par chaîne dans `channels.json` (`durations_seconds`) —
+des soirées complètes de **3 h** et quelques vidéos de **1 h 30**.
+Les titres ne contiennent jamais « 3 hours ».
 
 ## Pipeline quotidien
 
 Pour la chaîne `N` (`1`, `2`, `3`) :
 
-1. **Image** : génération IA (Pollinations, modèle `zimage`) d'un décor unique
-   (chambre/cabane cozy, feu doré + neige froide derrière les fenêtres), prompt
-   de la chaîne + seed différent à chaque vidéo.
-2. **Boucle animée sans couture** : clip de `loop_seconds` (16 s) rendu en local
-   (numpy/PIL) — zoom/pan lent périodique, vacillement du feu centré sur la
-   cheminée détectée, braises qui montent, **neige qui tombe uniquement dans les
-   fenêtres**, poussières dorées, vignette. Aucune retouche de l'image.
-3. **Vidéo 3 h** : la boucle est répétée en *stream copy* (pas de ré-encodage),
-   plafond ~4 Mbps.
-4. **Son calme** : nappe ambiante douce (progression d'accords + seed différents
-   selon l'historique) + crackle de feu synthétisé doux, mixés **très calmes**
-   (feu devant, nappe discrète, ~-18 dB moyen, ~-4.5 dB max, limiteur 0.58).
-5. **Miniature** : l'image générée brute, redimensionnée 1280×720 (aucun texte).
-6. **Upload YouTube** : privé + `publishAt` = prochaine 18:00 Casablanca
-   (YouTube publie tout seul à l'heure exacte), miniature posée, titre/desc/tags
-   depuis `channels.json`.
-7. **État** : ajoute l'upload à `state/channel_N.json` (varier prompts, titres,
-   seeds, accords sans jamais répéter la même vidéo).
+1. **Peinture procédurale** (`lib/painting.py`) : la pièce est dessinée entièrement
+   en code (PIL 2× puis downscale) — murs en rondins, cheminée en pierre avec
+   flammes, lit/plaid, tapis, fenêtre panoramique ou double, rideaux, couronne,
+   guirlande lumineuse, étagère, cadre, chat, extérieur nuit (lune, montagnes,
+   sapins, cabane lointaine, neige). Variété : 4 layouts (miroir / fenêtres),
+   7 palettes, décor aléatoire seedé, palette préférée par chaîne.
+2. **Boucle animée sans couture** (`lib/scene.py`, 16 s @ 24 fps) : zoom/pan
+   périodique, **flammes animées** dans l'âtre, vacillement de la lumière du
+   feu, braises qui montent, **neige qui tombe uniquement dans les fenêtres**,
+   guirlande qui scintille, bougies, poussières dorées, vignette. Rendu numpy/PIL
+   pipé en RGB brut vers libx264 (crf 18, plafond ~4 Mbps).
+3. **Vidéo longue** (`lib/video.py`) : la boucle est répétée en *stream copy*
+   (aucun ré-encodage) jusqu'à la durée prévue (3 h ou 1 h 30).
+4. **Son calme** (`lib/audio.py`, `lib/fire.py`, `lib/calm_music.py`) : crackle
+   de feu synthétisé doux (passe-bas) + nappe maj7/9 très discrète, mixés
+   **très calmes** (~-18 dB moyen, ~-4.5 dB max, limiteur 0.58), différents à
+   chaque vidéo (11 progressions + seeds).
+5. **Miniature** (`lib/thumbnail.py`) : l'image générée brute redimensionnée
+   1280×720 — **aucun texte, aucun filtre, aucun overlay**.
+6. **Upload YouTube** (`lib/youtube.py`) : vidéo privée + `publishAt` au créneau
+   de la chaîne (18:00 / 18:10 / 18:20), miniature posée, titre / description
+   riche / tags depuis `channels.json`.
+7. **État** : `state/channel_N.json` enregistre chaque upload (seeds, durée,
+   variante audio, video_id, publishAt) pour varier sans jamais répéter.
 
 ## Planification
 
 ### GitHub Actions (cloud, recommandé)
 
 `.github/workflows/daily.yml` :
-- `schedule`: `0 14 * * *` UTC (15:00 Maroc) → build + upload,
-  `publishAt` = 18:00 `Africa/Casablanca`.
-- `workflow_dispatch`: tester (`test=true` → boucle courte, aucun upload) ou
-  lancer une seule chaîne (`channel=1|2|3`).
+- `schedule`: `0 14 * * *` UTC (15:00 Maroc) → build + upload des 3 chaînes
+  en parallèle, `publishAt` = 18:00 / 18:10 / 18:20 `Africa/Casablanca`.
+- `workflow_dispatch`: `test=true` (boucle courte, aucun upload) ou
+  `channel=1|2|3` pour lancer une seule chaîne.
 
 **Secrets à créer** (Settings → Secrets and variables → Actions) :
 
@@ -46,24 +64,20 @@ Pour la chaîne `N` (`1`, `2`, `3`) :
 | `YOUTUBE_TOKEN_CH1` | JSON de `tokens/channel_1.json` |
 | `YOUTUBE_TOKEN_CH2` | JSON de `tokens/channel_2.json` |
 | `YOUTUBE_TOKEN_CH3` | JSON de `tokens/channel_3.json` |
-| `POLLINATIONS_API_KEY` | clé API Pollinations (génération des images) |
 
-> **Minutes** : dépôt **public** = minutes Actions illimitées (les secrets ne
-> sont jamais visibles). Dépôt privé = 2 000 min/mois gratuites ; un run
-> quotidien (~25-35 min × 3 chaînes en parallèle) tient juste.
->
-> ⚠️ La clé Pollinations est vérifiée par `gen.pollinations.ai` (l'ancienne API
-> `image.pollinations.ai` renvoie 503). La clé dans `~/cozy-bot/.env` marche
-> (penser à retirer les guillemets autour).
+> Aucune clé d'API image n'est nécessaire : tout est généré localement.
 
 ### Local (secours)
 
 ```bash
 python3 -m venv venv && ./venv/bin/pip install -r requirements.txt
+ffmpeg -version >/dev/null     # ffmpeg doit être installé
+
 ./venv/bin/python daily.py --channel 1 --test        # test court, sans upload
-./venv/bin/python daily.py --channel 1 --no-upload   # rendu 3 h sans upload
-./venv/bin/python daily.py --channel 1               # rendu + upload programmé 18:00
+./venv/bin/python daily.py --channel 1 --no-upload   # rendu complet, sans upload
+./venv/bin/python daily.py --channel 1               # rendu + upload programmé
 ./venv/bin/python daily.py --channel 1 --now-public  # upload public immédiat
+./venv/bin/python daily.py --channel 1 --duration 5400   # forcer 1 h 30
 ```
 
 ## Autoriser une chaîne YouTube (OAuth)
@@ -78,54 +92,22 @@ les 3 chaînes : il faut juste autoriser chaque chaîne (brand account) une fois
 1. Ouvre l'URL affichée dans Chrome.
 2. Connecte-toi avec le compte Google qui possède la chaîne.
 3. Sur l'écran de consentement, **choisis la bonne chaîne/brand account**.
-4. Accepte → le token est sauvé dans `tokens/channel_3.json` et la chaîne
-   autorisée est affichée (titre, handle, id).
-5. Copie le contenu du fichier dans le secret GitHub `YOUTUBE_TOKEN_CH3`.
+4. Le token est écrit dans `tokens/channel_N.json` (+ `.meta.json` avec le nom
+   de la chaîne).
 
 ## Structure
 
 ```
-channels.json              réglages globaux + les 3 chaînes (prompts, titres, tags)
-state/channel_N.json       historique uploads (créé/mis à jour par le bot)
-daily.py                   orchestrateur (--channel N / --all / --test / --no-upload)
-auth_youtube.py            flow OAuth local -> tokens/channel_N.json
-lib/scene.py               image IA + boucle animée sans couture (numpy/PIL)
-lib/audio.py               assemblage son calme (feu doux + nappe, mix discret)
-lib/fire.py                générateur crackle de feu doux (100 % synthétisé)
-lib/calm_music.py          nappe ambiante douce (100 % originale)
-lib/thumbnail.py           miniature = image brute, 1280×720
-lib/clips.py               helpers JSON (état)
-lib/youtube.py             upload, publishAt, miniature
-.github/workflows/daily.yml  cron quotidien (3 chaînes en parallèle)
+channels.json              config des 3 chaînes (titres, descriptions, tags, durées, créneaux)
+daily.py                   pipeline quotidien (peinture → boucle → son → mux → upload)
+auth_youtube.py            helper OAuth par chaîne
+lib/painting.py            peinture procédurale des pièces cozy (100 % code)
+lib/scene.py               boucle animée sans couture (feu, neige, lumière)
+lib/calm_music.py          nappe ambiante douce (11 progressions)
+lib/fire.py                crackle de feu synthétisé doux
+lib/audio.py               mix calme (feu devant, nappe discrète)
+lib/video.py               boucle stream-copy + mux + probe
+lib/youtube.py             upload, publishAt, miniature, tokens
+lib/thumbnail.py           miniature brute 1280×720 sans texte
+.github/workflows/daily.yml  cron quotidien + workflow_dispatch
 ```
-
-## Champs d'une chaîne (`channels.json`)
-
-```json
-{
-  "id": 1,
-  "name": "Snowy Hearth Ambience",
-  "theme": "snowy bedroom",
-  "default_tags": ["cozy snowy bedroom", "..."],
-  "titles": ["Cozy Snowy Bedroom Ambience ❄️🔥 Falling Snow & Crackling Fireplace for Deep Sleep", "..."],
-  "scene_prompts": ["cozy luxury log cabin bedroom at night, ...", "..."]
-}
-```
-
-- `scene_prompts` : 10 décors (le suffixe style « ultra-realistic cinematic… »
-  est ajouté automatiquement par `lib/scene.py`).
-- `titles` : titres sans « 3 hours », choisis en rotation.
-- Description : générée automatiquement (ambiance, audio original, hashtags).
-
-## Notes
-
-- **Quota YouTube** : 1 upload = 1 600 unités ; 10 000 unités/jour/projet → 6
-  uploads/jour max, donc 3 chaînes × 1/jour passe large.
-- **OAuth consent screen** : l'app `cozybot-2` doit être *In production* (sinon
-  le refresh token expire au bout de 7 jours).
-- **Miniatures personnalisées** : la chaîne doit être vérifiée (téléphone) pour
-  afficher la miniature perso ; sinon YouTube en génère une, le script continue.
-- **Temps de rendu** : image ~15 s, boucle 16 s (~3,5 min), son 3 h (~8 min),
-  mux (~20 s) → ~12-15 min par chaîne sur un PC ; sur runner GitHub ~25 min.
-- **Rien n'est stocké en git** : vidéos, sons, thumbnails et tokens sont ignorés
-  (`.gitignore`), seuls le code, la config et `state/` sont versionnés.

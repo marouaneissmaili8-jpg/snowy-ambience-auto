@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
 """Daily pipeline — Snowy Ambience Auto.
 
-100% from-scratch content (no stock footage):
-  1. generate a unique cozy scene image (AI, channel prompt + seed)
-  2. render a seamlessly looping subtle-motion clip (snow, firelight flicker, embers)
-  3. build the 3h video (stream copy loop) + calm soundtrack (soft fire crackle + quiet pad)
-  4. plain photo-frame thumbnail (1280x720, no text)
-  5. upload to YouTube + set thumbnail, scheduled to publish at 18:00 Africa/Casablanca
-  6. save state/channel_N.json (history of uploads)
+100% from-scratch content (no stock footage, no image API):
+  1. paint a unique cozy snowy room procedurally (lib/painting.py, channel theme + seed)
+  2. render a seamlessly looping subtle-motion clip (live flames, firelight, snow in windows)
+  3. build the long-form video (stream copy loop) + calm soundtrack (soft fire + quiet pad)
+  4. plain photo-frame thumbnail (1280x720, no text, no overlay)
+  5. upload to YouTube + set thumbnail, scheduled to publish at the channel's evening slot
+     (18:00 / 18:10 / 18:20 Africa/Casablanca)
+  6. save state/channel_N.json (history of uploads, durations, seeds)
 
 Examples:
   python daily.py --channel 1 --test        # short local smoke test, no upload
   python daily.py --channel 1 --no-upload   # full build, no upload
-  python daily.py --channel 1               # build + upload scheduled 18:00
+  python daily.py --channel 1               # build + upload scheduled
   python daily.py --channel 1 --now-public  # upload public immediately
+  python daily.py --channel 1 --duration 5400   # force a 90-minute cut
 """
 from __future__ import annotations
 
@@ -54,19 +56,60 @@ def load_config() -> dict:
     return cfg
 
 
-def build_description(ch: dict, title: str) -> str:
+def _length_label(seconds: float) -> str:
+    minutes = int(round(seconds / 60.0))
+    if minutes >= 120:
+        h, m = divmod(minutes, 60)
+        return f"{h}h{m:02d}" if m else f"{h} hours"
+    return f"{minutes} minutes"
+
+
+def build_description(ch: dict, title: str, duration: float) -> str:
     theme = ch.get("theme", "snowy cabin")
-    tags = ch.get("default_tags", [])[:8]
-    hashes = " ".join("#" + "".join(w.capitalize() for w in t.split()) for t in tags[:6])
-    return (
-        f"Cozy snowy {theme} ambience — warm crackling fireplace, very soft calm music and gentle falling "
-        f"snow outside the window. No talking: perfect for deep sleep, relaxation, reading or study.\n\n"
-        f"🎨 Visual: original AI-generated cozy winter scene with subtle falling snow and flickering firelight.\n"
-        f"🎵 Audio: original soft fireplace crackle + quiet ambient pad.\n"
-        f"🔔 A new cozy ambience every day at 6 PM.\n\n"
-        f"#CozyAmbience #SnowfallAmbience #FireplaceSounds #DeepSleep #WinterAmbience #RelaxingSounds"
-        f"{' ' + hashes if hashes else ''}"
+    intro = ch.get("description_intro") or (
+        f"Step inside a quiet, snow-covered {theme} where the fire is warm, the snow falls softly, "
+        f"and the rest of the world stays outside."
     )
+    extra = ch.get("description_extra") or ""
+    hashtags = ch.get("hashtags") or ["#CozyAmbience", "#SnowfallAmbience", "#FireplaceSounds",
+                                      "#DeepSleep", "#WinterAmbience", "#RelaxingSounds"]
+    length = _length_label(duration)
+    parts = [
+        title,
+        "",
+        intro.strip(),
+        "",
+        "Close the door, leave the cold outside, and let the evening slow down. "
+        f"Every detail of this snowy {theme} — the logs, the blankets, the falling snow and the "
+        "flickering flames — is painted from scratch, with nothing reused from stock footage.",
+        "",
+        "━━━━━━━━━━━━━━━━━━━━━━━",
+        "🔥 WHAT YOU'LL HEAR",
+        "• Soft crackling fireplace — warm, low and never harsh",
+        "• Very gentle ambient pads drifting slowly underneath",
+        "• No talking, no sudden noises, no interruptions",
+        "",
+        "❄️ WHAT YOU'LL SEE",
+        "• A one-of-a-kind cozy winter room: golden firelight against the cold blue snow outside",
+        "• Gently falling snow through the windows",
+        "• Live flickering flames and tiny rising embers",
+        "• Slow, calm camera breathing — soft enough to fall asleep to",
+        "",
+        "🛏️ PERFECT FOR",
+        "Deep sleep • Falling asleep faster • Reading • Studying • Meditation • Cozy winter evenings",
+        "",
+        f"⏱️ Length: {length} — seamless loop made for all-night listening",
+        "🕕 A new cozy snowy video every evening at 6 PM (Morocco time)",
+    ]
+    if extra:
+        parts += ["", extra.strip()]
+    parts += [
+        "",
+        "💬 Which cozy spot should we paint next? Tell us in the comments.",
+        "",
+        " ".join(hashtags),
+    ]
+    return "\n".join(parts)
 
 
 def run_channel(ch: dict, cfg: dict, args, test_mode: bool = False) -> dict:
@@ -77,31 +120,32 @@ def run_channel(ch: dict, cfg: dict, args, test_mode: bool = False) -> dict:
     state = clip_lib.load_json(state_path, {"uploaded": []})
     run_index = len(state.get("uploaded", []))
 
-    prompts = ch.get("scene_prompts") or [f"cozy snowy cabin interior at night with fireplace and snowy window"]
     titles = ch.get("titles") or ["Cozy Snowy Ambience ❄️🔥 Fireplace & Falling Snow for Deep Sleep"]
-    prompt_idx = (run_index + ch_id - 1) % len(prompts)
-    title = titles[(run_index + ch_id - 1) % len(titles)][:95]
-    prompt = prompts[prompt_idx] + scene_lib.STYLE
+    title_idx = (run_index + ch_id - 1) % len(titles)
+    title = titles[title_idx][:95]
+
     img_seed = int(args.seed or (12345 + ch_id * 104729 + (run_index + 1) * 7919))
     loop_seed = int((img_seed * 31 + 7) % 1000003)
     key = f"gen-ch{ch_id}-{run_index + 1:04d}-{img_seed}"
 
-    description = build_description(ch, title)
-    clip = {"key": key, "title": title, "description": description,
-            "tags": ch.get("default_tags", []), "prompt_idx": prompt_idx}
-
     vcfg = cfg.get("video", {})
     fps = int(vcfg.get("fps", 24))
     loop_seconds = 10.0 if test_mode else float(vcfg.get("loop_seconds", 16))
-    duration = loop_seconds if test_mode else float(args.duration or cfg.get("duration_seconds", 10800))
+    durations = ch.get("durations_seconds") or [int(cfg.get("duration_seconds", 10800))]
+    planned = float(args.duration or durations[run_index % len(durations)])
+    duration = loop_seconds if test_mode else planned
+
+    description = build_description(ch, title, duration)
+    clip = {"key": key, "title": title, "description": description,
+            "tags": ch.get("default_tags", []), "title_idx": title_idx}
 
     work = ROOT / "work" / f"ch{ch_id}_{key}_{int(time.time())}"
     work.mkdir(parents=True, exist_ok=True)
-    log(f"scene: {key} (prompt #{prompt_idx + 1}) — {title[:70]}")
+    log(f"scene: {key} (title #{title_idx + 1}) — {title[:70]} | planned length {duration/60:.0f} min")
 
     try:
-        # --- 1. generate the scene image (from scratch)
-        img = scene_lib.generate_image(prompt, work / "room.jpg", img_seed)
+        # --- 1. paint the scene from scratch
+        img, regions = scene_lib.generate_scene(ch_id, run_index, img_seed, work / "room.jpg")
 
         # --- 2. plain thumbnail (raw frame of the scene, no text / overlay)
         thumb = thumb_lib.make_plain_thumbnail(img, work / "thumbnail.jpg")
@@ -110,7 +154,7 @@ def run_channel(ch: dict, cfg: dict, args, test_mode: bool = False) -> dict:
         # --- 3. seamless subtle-motion loop
         loop_path = work / "loop.mp4"
         scene_lib.render_loop(
-            img, loop_path, seconds=loop_seconds, fps=fps, seed=loop_seed,
+            img, loop_path, regions=regions, seconds=loop_seconds, fps=fps, seed=loop_seed,
             crf=int(vcfg.get("crf", 18)),
             maxrate=str(vcfg.get("maxrate", "4000k")), bufsize=str(vcfg.get("bufsize", "8000k")),
         )
@@ -125,7 +169,7 @@ def run_channel(ch: dict, cfg: dict, args, test_mode: bool = False) -> dict:
                                            fire_loop_seconds=min(180.0, duration))
         log(f"soundtrack: variant {ainfo['variant']} [{ainfo['name']}] seeds {music_seed}/{fire_seed}")
 
-        # --- 5. final 3h video (video stream copied, no re-encode)
+        # --- 5. final video (loop stream-copied, no re-encode)
         out = work / "final.mp4"
         finfo = video_lib.build_final(loop_path, ainfo["path"], out, duration=duration)
         log(f"final video: {finfo['duration']:.1f}s {finfo['size']/1e9:.2f} GB")
@@ -138,7 +182,7 @@ def run_channel(ch: dict, cfg: dict, args, test_mode: bool = False) -> dict:
         entry = {
             "clip_key": key,
             "title": title,
-            "prompt_idx": prompt_idx,
+            "title_idx": title_idx,
             "image_seed": img_seed,
             "loop_seed": loop_seed,
             "duration_seconds": duration,
@@ -163,6 +207,7 @@ def run_channel(ch: dict, cfg: dict, args, test_mode: bool = False) -> dict:
                     f"or set secret {ch.get('token_env', ['YOUTUBE_TOKEN_CH' + str(ch_id)])[0]}"
                 )
             service = yt_lib.get_service(token)
+            slot = ch.get("publish_time") or cfg.get("publish_time", "18:00")
             if args.now_public:
                 publish_at = None
                 privacy = "public"
@@ -170,11 +215,13 @@ def run_channel(ch: dict, cfg: dict, args, test_mode: bool = False) -> dict:
                 publish_at = args.publish_at
                 privacy = "private"
             else:
-                publish_at = yt_lib.next_publish_at(tz=cfg.get("publish_tz", "Africa/Casablanca"),
-                                                    time_hhmm=cfg.get("publish_time", "18:00"),
-                                                    min_lead_minutes=int(cfg.get("min_lead_minutes", 25)))
+                publish_at = yt_lib.next_publish_at(
+                    tz=cfg.get("publish_tz", "Africa/Casablanca"),
+                    time_hhmm=slot,
+                    min_lead_minutes=int(cfg.get("min_lead_minutes", 25)),
+                )
                 privacy = "private"
-            log(f"uploading… publishAt={publish_at or 'immediately (' + privacy + ')'}")
+            log(f"uploading… channel slot {slot} | publishAt={publish_at or 'immediately (' + privacy + ')'}")
             video_id = yt_lib.upload_video(
                 service, out, clip.get("title", ""), clip.get("description", ""),
                 clip.get("tags", []), publish_at=publish_at,
@@ -183,6 +230,7 @@ def run_channel(ch: dict, cfg: dict, args, test_mode: bool = False) -> dict:
             yt_lib.set_thumbnail(service, video_id, thumb)
             entry["video_id"] = video_id
             entry["publish_at"] = publish_at
+            entry["publish_time"] = slot
             entry["url"] = f"https://youtu.be/{video_id}"
 
         if not test_mode and entry.get("video_id"):
@@ -210,8 +258,8 @@ def main() -> int:
     ap.add_argument("--now-public", action="store_true", help="upload public immediately (no publishAt)")
     ap.add_argument("--publish-at", help="explicit ISO publishAt (scheduled private -> public)")
     ap.add_argument("--privacy", choices=["public", "private", "unlisted"])
-    ap.add_argument("--seed", type=int, help="force the image seed (default: derived from state)")
-    ap.add_argument("--duration", type=float, help="duration seconds (default 10800)")
+    ap.add_argument("--seed", type=int, help="force the scene seed (default: derived from state)")
+    ap.add_argument("--duration", type=float, help="duration seconds (default: channel rotation)")
     ap.add_argument("--keep-work", action="store_true", help="keep work/ files for inspection")
     args = ap.parse_args()
 
