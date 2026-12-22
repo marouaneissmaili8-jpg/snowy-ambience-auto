@@ -79,7 +79,7 @@
     },
     {
       "id": 3,
-      "name": "Snowy Night Reading",
+      "name": "Blush & Hearth",
       "handle_hint": "cozy snowy reading nook ambience",
       "token_file": "tokens/channel_3.json",
       "token_env": ["YOUTUBE_TOKEN_CH3"],
