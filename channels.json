@@ -1,0 +1,113 @@
+{
+  "publish_time": "18:00",
+  "publish_tz": "Africa/Casablanca",
+  "min_lead_minutes": 25,
+  "duration_seconds": 10800,
+  "privacy": "public",
+  "category_id": "10",
+  "video": {
+    "fps": 24,
+    "crf": 18,
+    "loop_seconds": 16,
+    "maxrate": "4000k",
+    "bufsize": "8000k"
+  },
+  "channels": [
+    {
+      "id": 1,
+      "name": "Snowy Hearth Ambience",
+      "handle_hint": "cozy snowy bedroom ambience",
+      "token_file": "tokens/channel_1.json",
+      "token_env": ["YOUTUBE_TOKEN_CH1", "YOUTUBE_TOKEN_JSON"],
+      "state_file": "state/channel_1.json",
+      "theme": "snowy bedroom",
+      "default_tags": ["cozy snowy bedroom", "snowfall ambience", "fireplace sounds", "soft piano", "deep sleep", "winter ambience", "relaxing sounds", "sleep sounds", "snow storm", "cozy winter", "snowy cabin", "cozy ambience", "winter night", "calm music"],
+      "titles": [
+        "Cozy Snowy Bedroom Ambience ❄️🔥 Falling Snow & Crackling Fireplace for Deep Sleep",
+        "Cozy Snowy Cabin Bedroom Ambience ❄️🔥 Fireplace Sounds & Soft Snowfall for Deep Sleep",
+        "Snowy Night Bedroom Ambience ❄️🔥 Warm Fireplace & Falling Snow for Deep Sleep & Relax",
+        "Cozy Winter Bedroom Ambience ❄️🔥 Crackling Fire & Snow Outside for Deep Sleep",
+        "Cozy Mountain Cabin Bedroom Ambience ❄️🔥 Fireplace Glow & Falling Snow for Deep Sleep",
+        "Cozy Snowy Chalet Bedroom Ambience ❄️🔥 Gentle Snowfall & Crackling Fire for Deep Sleep",
+        "Snowy Winter Bedroom Ambience ❄️🔥 Fireplace Crackle & Falling Snow for Deep Sleep & Relax",
+        "Cozy Attic Bedroom Ambience ❄️🔥 Snowfall Outside & Warm Fireplace for Deep Sleep"
+      ],
+      "scene_prompts": [
+        "cozy luxury log cabin bedroom at night, plush bed with soft cream blankets and pillows, stone fireplace with bright golden flames on the left, huge panoramic window showing snowy pine forest and falling snow",
+        "cozy attic chalet bedroom under warm wooden beams, big bed with wool blankets, glowing stone fireplace, tall window with deep snow and falling snowflakes at night",
+        "cozy snowy cabin bedroom, rustic wooden walls, crackling fireplace with orange glow, wide panoramic window at the back showing blue winter forest and gently falling snow",
+        "cozy mountain lodge bedroom at night, fireplace with warm fire on the right, bed with fluffy duvet, floor-to-ceiling window showing snowy pines and snowfall",
+        "cozy winter cottage bedroom, wooden ceiling, warm bedside lamp, stone hearth with glowing embers, large window with snow-covered garden and falling snow",
+        "luxury chalet bedroom at night, crackling stone fireplace, fur throw on bed, panoramic window overlooking snowy alpine mountains and falling snow",
+        "cozy A-frame cabin loft bedroom, warm firelight, bed with knit blankets, triangular glass window with snowy forest and falling snow at night",
+        "cozy snowy cabin bedroom at dusk, glowing fireplace on the left, candles on wooden shelf, big window with snowy spruce trees and falling snow",
+        "cozy winter cabin bedroom, carved wooden bed with warm blankets, stone fireplace with bright fire, night window with deep blue snow and falling snowflakes",
+        "cozy scandinavian cabin bedroom at night, warm minimalist decor, crackling fireplace, huge window with snowy forest and soft falling snow"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Kiro Tapes",
+      "handle_hint": "cozy snowy cabin living room ambience",
+      "token_file": "tokens/channel_2.json",
+      "token_env": ["YOUTUBE_TOKEN_CH2"],
+      "state_file": "state/channel_2.json",
+      "theme": "snowy cabin living room",
+      "default_tags": ["cozy snowy cabin", "cabin ambience", "falling snow", "fireplace sounds", "soft piano", "deep sleep", "winter ambience", "relaxing sounds", "sleep sounds", "cozy winter", "living room ambience", "winter night", "calm music", "cozy fireplace"],
+      "titles": [
+        "Cozy Snowy Cabin Living Room Ambience ❄️🔥 Crackling Fireplace & Falling Snow for Deep Sleep",
+        "Cozy Winter Cabin Ambience ❄️🔥 Warm Fireplace & Snowfall Outside for Deep Sleep & Relax",
+        "Snowy Log Cabin Fireplace Ambience ❄️🔥 Soft Music & Falling Snow for Deep Sleep",
+        "Cozy Snowy Chalet Ambience ❄️🔥 Crackling Fire & Gentle Snowfall for Deep Sleep & Relax",
+        "Winter Cabin Living Room Ambience ❄️🔥 Fireplace Sounds & Falling Snow for Deep Sleep",
+        "Cozy Snowy A-Frame Cabin Ambience ❄️🔥 Fireplace Glow & Falling Snow for Deep Sleep",
+        "Snowy Night Cabin Ambience ❄️🔥 Warm Hearth & Snowfall Outside for Deep Sleep & Relax",
+        "Cozy Mountain Cabin Living Room Ambience ❄️🔥 Crackling Fire & Snow for Deep Sleep"
+      ],
+      "scene_prompts": [
+        "cozy snowy log cabin living room at night, stone fireplace with bright crackling fire, plush sofa with knit blankets, huge panoramic window showing falling snow over pine forest",
+        "cozy winter cabin living room, leather armchair by the fireplace, bookshelf, warm lamp light, large window with deep snow and falling snow",
+        "cozy rustic chalet lounge, big stone hearth with glowing fire, wooden coffee table, panoramic windows with snowy mountains and falling snow at dusk",
+        "cozy A-frame cabin living room, tall triangular window with snowy forest and falling snow, stone fireplace with bright flames, warm rug and armchair",
+        "cozy snowy cottage living room, fireplace with crackling fire, christmas tree with warm fairy lights, window with falling snow and snowy garden",
+        "luxury mountain chalet living room at night, fireplace with golden flames, fur sofa, floor-to-ceiling windows showing snowy peaks and falling snow",
+        "cozy wooden cabin living room, rocking chair near the fireplace, warm candlelight, wide window with snowy pines and gently falling snow",
+        "cozy winter lodge lounge, stone fireplace, warm lanterns, plaid sofa, huge window with blue snowy forest and falling snow at night",
+        "cozy cabin living room at night, glowing hearth, books and hot drink on rustic table, panoramic window showing snowstorm and falling snowflakes",
+        "cozy snowy farmhouse living room, crackling fireplace, soft armchairs, big window with snowy fields and falling snow at dusk"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Snowy Night Reading",
+      "handle_hint": "cozy snowy reading nook ambience",
+      "token_file": "tokens/channel_3.json",
+      "token_env": ["YOUTUBE_TOKEN_CH3"],
+      "state_file": "state/channel_3.json",
+      "theme": "snowy night reading nook",
+      "default_tags": ["cozy snowy night", "snowy window", "winter forest", "fireplace glow", "soft piano", "deep sleep", "winter ambience", "relaxing sounds", "sleep sounds", "cozy winter", "reading nook", "cozy cabin", "calm music", "snowfall"],
+      "titles": [
+        "Cozy Snowy Night Window Ambience ❄️🔥 Falling Snow & Crackling Fireplace for Deep Sleep",
+        "Snowy Winter Night Ambience ❄️🔥 Warm Fireplace & Falling Snow Outside for Deep Sleep",
+        "Cozy Snowy Reading Nook Ambience ❄️🔥 Crackling Fire & Gentle Snowfall for Deep Sleep & Relax",
+        "Cozy Snowy Cabin Window Ambience ❄️🔥 Warm Fireplace & Soft Snowfall for Deep Sleep",
+        "Winter Night Ambience ❄️🔥 Snowfall Outside & Cozy Fireplace for Deep Sleep & Relax",
+        "Cozy Snowy Library Ambience ❄️🔥 Fireplace Crackle & Falling Snow for Deep Sleep",
+        "Snowy Night Cabin Nook Ambience ❄️🔥 Warm Lanterns & Falling Snow for Deep Sleep & Relax",
+        "Cozy Winter Window Seat Ambience ❄️🔥 Crackling Fire & Snowstorm Outside for Deep Sleep"
+      ],
+      "scene_prompts": [
+        "cozy snowy cabin reading nook at night, armchair with wool blanket next to a huge window, falling snow over snowy pine forest, warm lantern glow, small fireplace with glowing fire",
+        "cozy winter cabin window seat at night, cushions and blanket, glowing candles, big window with heavy snowfall and snowy forest, warm fireplace nearby",
+        "cozy attic study at night, desk with warm lamp, stone fireplace with glowing fire, slanted window showing falling snow over snowy roofs",
+        "cozy library room in a snowy cabin at night, tall bookshelves, leather armchair, crackling fireplace, large window with falling snow and snowy forest",
+        "cozy snowy cabin kitchen and dining nook at night, warm lamp, fireplace glow, window with falling snow over pine trees",
+        "cozy wooden cabin reading room at night, fireplace with glowing embers, armchair with plaid, panoramic window with snowy lake and falling snow",
+        "cozy mountain hut reading corner at night, warm fairy lights, crackling stove, big window with falling snow and snowy mountain forest",
+        "cozy snowy cabin bedroom nook at night, window seat with cushions, candle lanterns, fireplace glow, falling snow outside over pine forest",
+        "cozy winter cabin lounge at night, hanging lanterns, warm blankets, stone fireplace, big window with snowstorm and falling snowflakes",
+        "cozy snowy cabin studio at night, wooden beams, warm fireplace, armchair near a huge window with falling snow and blue winter forest"
+      ]
+    }
+  ]
+}

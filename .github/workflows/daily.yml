@@ -1,0 +1,105 @@
+name: Daily YouTube Upload
+
+# Runs every day at 14:00 UTC (15:00 Morocco, UTC+1) to build each channel's video
+# and upload it as scheduled at 18:00 Africa/Casablanca (YouTube publishes it alone).
+on:
+  schedule:
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Channel id from channels.json (1, 2, 3 or all)"
+        default: "all"
+      test:
+        description: "24s smoke test, no upload"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-upload-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set.outputs.matrix }}
+      test: ${{ steps.set.outputs.test }}
+    steps:
+      - id: set
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.channel }}" ] && [ "${{ inputs.channel }}" != "all" ]; then
+            echo 'matrix=["${{ inputs.channel }}"]' >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.test }}" = "true" ]; then
+            echo 'matrix=[1]' >> "$GITHUB_OUTPUT"
+          else
+            echo 'matrix=[1,2,3]' >> "$GITHUB_OUTPUT"
+          fi
+          if [ "${{ inputs.test }}" = "true" ]; then echo 'test=true' >> "$GITHUB_OUTPUT"; else echo 'test=false' >> "$GITHUB_OUTPUT"; fi
+
+  upload:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        channel: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install FFmpeg + Python deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          pip install -r requirements.txt
+
+      - name: Write YouTube token for channel ${{ matrix.channel }}
+        env:
+          YOUTUBE_TOKEN_CH1: ${{ secrets.YOUTUBE_TOKEN_CH1 }}
+          YOUTUBE_TOKEN_CH2: ${{ secrets.YOUTUBE_TOKEN_CH2 }}
+          YOUTUBE_TOKEN_CH3: ${{ secrets.YOUTUBE_TOKEN_CH3 }}
+        run: |
+          mkdir -p tokens
+          case "${{ matrix.channel }}" in
+            1) printf '%s' "$YOUTUBE_TOKEN_CH1" > tokens/channel_1.json ;;
+            2) printf '%s' "$YOUTUBE_TOKEN_CH2" > tokens/channel_2.json ;;
+            3) printf '%s' "$YOUTUBE_TOKEN_CH3" > tokens/channel_3.json ;;
+            *) echo "::error::unknown channel ${{ matrix.channel }}"; exit 1 ;;
+          esac
+          if [ ! -s "tokens/channel_${{ matrix.channel }}.json" ]; then
+            echo "::error::secret YOUTUBE_TOKEN_CH${{ matrix.channel }} is missing"
+            exit 1
+          fi
+
+      - name: Run pipeline
+        env:
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+        run: |
+          if [ "${{ needs.prepare.outputs.test }}" = "true" ]; then
+            python daily.py --channel ${{ matrix.channel }} --test
+          else
+            python daily.py --channel ${{ matrix.channel }}
+          fi
+
+      - name: Commit state back to repo
+        if: ${{ needs.prepare.outputs.test != 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/
+          if git diff --cached --quiet; then echo "no state change"; exit 0; fi
+          git commit -m "state: channel ${{ matrix.channel }} upload $(date -u +%F)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i * 5))
+          done
+          echo "::error::could not push state"; exit 1

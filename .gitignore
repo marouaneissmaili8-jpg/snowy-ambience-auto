@@ -1,0 +1,12 @@
+work/
+.env
+tokens/
+*.m4a
+*.mp4
+*.jpg
+*.png
+__pycache__/
+*.pyc
+venv/
+.venv/
+client_secrets.json
