@@ -18,6 +18,25 @@
       "publish_at": "2026-12-23T18:00:00+00:00",
       "publish_time": "18:00",
       "url": "https://youtu.be/5us3FFJS2LU"
+    },
+    {
+      "clip_key": "gen-ch1-0002-132912",
+      "title": "Cozy Snowy Bedroom Ambience ❄️🔥 Warm Fireplace & Soft Snowfall for Deep Sleep",
+      "title_idx": 1,
+      "image_seed": 132912,
+      "loop_seed": 120267,
+      "duration_seconds": 5400.0,
+      "variant": 1,
+      "music_seed": 408,
+      "fire_seed": 950,
+      "size_bytes": 2927467172,
+      "audio_mean_db": -18.2,
+      "audio_max_db": -4.6,
+      "uploaded_at": "2026-12-23T19:47:16.556297+00:00",
+      "video_id": "CyhqpHTnNNw",
+      "publish_at": "2026-12-24T18:00:00+00:00",
+      "publish_time": "18:00",
+      "url": "https://youtu.be/CyhqpHTnNNw"
     }
   ]
 }
