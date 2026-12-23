@@ -63,6 +63,27 @@ def clean_tags(tags: list[str], title: str = "") -> list[str]:
     return res
 
 
+def upload_percent(status) -> int:
+    """Compatible avec toutes les versions de google-api-python-client."""
+    pct = getattr(status, "progress_percent", None)
+    if callable(pct):
+        try:
+            return int(pct())
+        except Exception:
+            pass
+    prog = getattr(status, "progress", None)
+    if callable(prog):
+        try:
+            return int(float(prog()) * 100)
+        except Exception:
+            pass
+    total = getattr(status, "total_size", 0) or 0
+    done = getattr(status, "resumable_progress", 0) or 0
+    if total:
+        return min(100, int(100 * done / total))
+    return 0
+
+
 def upload_video(service, video_path: str | Path, title: str, description: str,
                  tags: list[str], publish_at: str | None = None,
                  privacy: str = "public", category_id: str = "10") -> str:
@@ -90,7 +111,7 @@ def upload_video(service, video_path: str | Path, title: str, description: str,
         try:
             status, response = request.next_chunk()
             if status:
-                print(f"  [upload] {int(status.progress_percent())}%", flush=True)
+                print(f"  [upload] {upload_percent(status)}%", flush=True)
             retries = 0
         except HttpError as e:
             if e.resp.status in (500, 502, 503, 504) and retries < 5:
