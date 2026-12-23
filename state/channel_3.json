@@ -18,6 +18,25 @@
       "publish_at": "2026-12-23T18:20:00+00:00",
       "publish_time": "18:20",
       "url": "https://youtu.be/imw3xWS8yVI"
+    },
+    {
+      "clip_key": "gen-ch3-0002-342370",
+      "title": "Winter Reading Ambience ❄️🔥 Snow Outside, Fire Inside, Deep Focus",
+      "title_idx": 3,
+      "image_seed": 342370,
+      "loop_seed": 613447,
+      "duration_seconds": 10800.0,
+      "variant": 1,
+      "music_seed": 610,
+      "fire_seed": 1024,
+      "size_bytes": 5803142610,
+      "audio_mean_db": -18.1,
+      "audio_max_db": -4.7,
+      "uploaded_at": "2026-12-23T19:50:45.134395+00:00",
+      "video_id": "O3xSDghqi9o",
+      "publish_at": "2026-12-24T18:20:00+00:00",
+      "publish_time": "18:20",
+      "url": "https://youtu.be/O3xSDghqi9o"
     }
   ]
 }
