@@ -80,7 +80,7 @@ def build_description(ch: dict, title: str, duration: float) -> str:
         intro.strip(),
         "",
         "Close the door, leave the cold outside, and let the evening slow down. "
-        f"Every detail of this snowy {theme} — the logs, the blankets, the falling snow and the "
+        f"Every detail of this cozy {theme} — the logs, the blankets, the falling snow and the "
         "flickering flames — is painted from scratch, with nothing reused from stock footage.",
         "",
         "━━━━━━━━━━━━━━━━━━━━━━━",
