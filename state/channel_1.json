@@ -1,0 +1,23 @@
+{
+  "uploaded": [
+    {
+      "clip_key": "gen-ch1-0001-124993",
+      "title": "Snowy Cabin Bedroom at Night ❄️🔥 Crackling Fire & Falling Snow for Deep Sleep",
+      "title_idx": 0,
+      "image_seed": 124993,
+      "loop_seed": 874781,
+      "duration_seconds": 10800.0,
+      "variant": 0,
+      "music_seed": 401,
+      "fire_seed": 937,
+      "size_bytes": 5543501505,
+      "audio_mean_db": -17.9,
+      "audio_max_db": -4.6,
+      "uploaded_at": "2026-12-23T14:56:22.183052+00:00",
+      "video_id": "5us3FFJS2LU",
+      "publish_at": "2026-12-23T18:00:00+00:00",
+      "publish_time": "18:00",
+      "url": "https://youtu.be/5us3FFJS2LU"
+    }
+  ]
+}
