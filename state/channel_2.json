@@ -1,0 +1,23 @@
+{
+  "uploaded": [
+    {
+      "clip_key": "gen-ch2-0001-229722",
+      "title": "Snowed-In Cabin Ambience ❄️🔥 Warm Fire, Soft Snowfall & Deep Sleep Sounds",
+      "title_idx": 1,
+      "image_seed": 229722,
+      "loop_seed": 121368,
+      "duration_seconds": 5400.0,
+      "variant": 0,
+      "music_seed": 502,
+      "fire_seed": 974,
+      "size_bytes": 2889567495,
+      "audio_mean_db": -17.7,
+      "audio_max_db": -4.6,
+      "uploaded_at": "2026-12-23T14:55:55.809734+00:00",
+      "video_id": "HY0nxKj8O4U",
+      "publish_at": "2026-12-23T18:10:00+00:00",
+      "publish_time": "18:10",
+      "url": "https://youtu.be/HY0nxKj8O4U"
+    }
+  ]
+}
