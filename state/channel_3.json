@@ -1,0 +1,23 @@
+{
+  "uploaded": [
+    {
+      "clip_key": "gen-ch3-0001-334451",
+      "title": "Cozy Blush Cabin Nook ❄️🔥 Soft Snowfall, Warm Hearth & Calm Sleep Sounds",
+      "title_idx": 2,
+      "image_seed": 334451,
+      "loop_seed": 367958,
+      "duration_seconds": 10800.0,
+      "variant": 0,
+      "music_seed": 603,
+      "fire_seed": 1011,
+      "size_bytes": 5681308194,
+      "audio_mean_db": -18.1,
+      "audio_max_db": -4.7,
+      "uploaded_at": "2026-12-23T14:57:18.859789+00:00",
+      "video_id": "imw3xWS8yVI",
+      "publish_at": "2026-12-23T18:20:00+00:00",
+      "publish_time": "18:20",
+      "url": "https://youtu.be/imw3xWS8yVI"
+    }
+  ]
+}
