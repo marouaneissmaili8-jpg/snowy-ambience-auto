@@ -18,6 +18,25 @@
       "publish_at": "2026-12-23T18:10:00+00:00",
       "publish_time": "18:10",
       "url": "https://youtu.be/HY0nxKj8O4U"
+    },
+    {
+      "clip_key": "gen-ch2-0002-237641",
+      "title": "Cozy Winter Cabin Lounge ❄️🔥 Fireplace Sounds & Snow Storm Outside",
+      "title_idx": 2,
+      "image_seed": 237641,
+      "loop_seed": 366857,
+      "duration_seconds": 10800.0,
+      "variant": 1,
+      "music_seed": 509,
+      "fire_seed": 987,
+      "size_bytes": 5827844575,
+      "audio_mean_db": -17.9,
+      "audio_max_db": -4.7,
+      "uploaded_at": "2026-12-23T19:50:34.259966+00:00",
+      "video_id": "QqTj7DiDADQ",
+      "publish_at": "2026-12-24T18:10:00+00:00",
+      "publish_time": "18:10",
+      "url": "https://youtu.be/QqTj7DiDADQ"
     }
   ]
 }
