@@ -37,6 +37,25 @@
       "publish_at": "2026-12-24T18:10:00+00:00",
       "publish_time": "18:10",
       "url": "https://youtu.be/QqTj7DiDADQ"
+    },
+    {
+      "clip_key": "gen-ch2-0003-245560",
+      "title": "Snowy Log Cabin Living Room ❄️🔥 Golden Hearth & Gentle Falling Snow",
+      "title_idx": 3,
+      "image_seed": 245560,
+      "loop_seed": 612346,
+      "duration_seconds": 10800.0,
+      "variant": 2,
+      "music_seed": 516,
+      "fire_seed": 1000,
+      "size_bytes": 5705445786,
+      "audio_mean_db": -17.9,
+      "audio_max_db": -4.7,
+      "uploaded_at": "2026-12-24T19:46:25.420654+00:00",
+      "video_id": "FfAaXbB1DzQ",
+      "publish_at": "2026-12-25T18:10:00+00:00",
+      "publish_time": "18:10",
+      "url": "https://youtu.be/FfAaXbB1DzQ"
     }
   ]
 }
