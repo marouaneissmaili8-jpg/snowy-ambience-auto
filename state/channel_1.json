@@ -37,6 +37,25 @@
       "publish_at": "2026-12-24T18:00:00+00:00",
       "publish_time": "18:00",
       "url": "https://youtu.be/CyhqpHTnNNw"
+    },
+    {
+      "clip_key": "gen-ch1-0003-140831",
+      "title": "Winter Night in a Snowy Cabin ❄️🔥 Fireplace Sounds & Snow Falling Outside",
+      "title_idx": 2,
+      "image_seed": 140831,
+      "loop_seed": 365756,
+      "duration_seconds": 10800.0,
+      "variant": 2,
+      "music_seed": 415,
+      "fire_seed": 963,
+      "size_bytes": 5840881475,
+      "audio_mean_db": -18.1,
+      "audio_max_db": -4.7,
+      "uploaded_at": "2026-12-24T19:46:33.266792+00:00",
+      "video_id": "pWOqaESINd8",
+      "publish_at": "2026-12-25T18:00:00+00:00",
+      "publish_time": "18:00",
+      "url": "https://youtu.be/pWOqaESINd8"
     }
   ]
 }
