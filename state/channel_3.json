@@ -37,6 +37,25 @@
       "publish_at": "2026-12-24T18:20:00+00:00",
       "publish_time": "18:20",
       "url": "https://youtu.be/O3xSDghqi9o"
+    },
+    {
+      "clip_key": "gen-ch3-0003-350289",
+      "title": "Snowy Night by the Hearth ❄️🔥 Crackling Fire & Gentle Falling Snow",
+      "title_idx": 4,
+      "image_seed": 350289,
+      "loop_seed": 858936,
+      "duration_seconds": 5400.0,
+      "variant": 2,
+      "music_seed": 617,
+      "fire_seed": 1037,
+      "size_bytes": 2903298333,
+      "audio_mean_db": -18.1,
+      "audio_max_db": -4.7,
+      "uploaded_at": "2026-12-24T19:46:39.952249+00:00",
+      "video_id": "FIRUIOgPHJA",
+      "publish_at": "2026-12-25T18:20:00+00:00",
+      "publish_time": "18:20",
+      "url": "https://youtu.be/FIRUIOgPHJA"
     }
   ]
 }
