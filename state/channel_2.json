@@ -56,6 +56,25 @@
       "publish_at": "2026-12-25T18:10:00+00:00",
       "publish_time": "18:10",
       "url": "https://youtu.be/FfAaXbB1DzQ"
+    },
+    {
+      "clip_key": "gen-ch2-0004-253479",
+      "title": "Winter Night by the Cabin Fire ❄️🔥 Snowfall Outside & Calm Sleep Ambience",
+      "title_idx": 4,
+      "image_seed": 253479,
+      "loop_seed": 857835,
+      "duration_seconds": 5400.0,
+      "variant": 3,
+      "music_seed": 523,
+      "fire_seed": 1013,
+      "size_bytes": 2765285472,
+      "audio_mean_db": -17.9,
+      "audio_max_db": -4.7,
+      "uploaded_at": "2026-12-25T19:32:20.365156+00:00",
+      "video_id": "ryLZcrxPYr0",
+      "publish_at": "2026-12-26T18:10:00+00:00",
+      "publish_time": "18:10",
+      "url": "https://youtu.be/ryLZcrxPYr0"
     }
   ]
 }
