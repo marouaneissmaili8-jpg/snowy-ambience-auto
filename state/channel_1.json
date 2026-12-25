@@ -56,6 +56,25 @@
       "publish_at": "2026-12-25T18:00:00+00:00",
       "publish_time": "18:00",
       "url": "https://youtu.be/pWOqaESINd8"
+    },
+    {
+      "clip_key": "gen-ch1-0004-148750",
+      "title": "Cozy Snowy Hideaway ❄️🔥 Golden Firelight, Falling Snow & Calm Sleep Sounds",
+      "title_idx": 3,
+      "image_seed": 148750,
+      "loop_seed": 611245,
+      "duration_seconds": 5400.0,
+      "variant": 3,
+      "music_seed": 422,
+      "fire_seed": 976,
+      "size_bytes": 2890750459,
+      "audio_mean_db": -17.9,
+      "audio_max_db": -4.7,
+      "uploaded_at": "2026-12-25T19:32:24.640680+00:00",
+      "video_id": "uuk0MI9A1vs",
+      "publish_at": "2026-12-26T18:00:00+00:00",
+      "publish_time": "18:00",
+      "url": "https://youtu.be/uuk0MI9A1vs"
     }
   ]
 }
