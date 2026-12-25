@@ -56,6 +56,25 @@
       "publish_at": "2026-12-25T18:20:00+00:00",
       "publish_time": "18:20",
       "url": "https://youtu.be/FIRUIOgPHJA"
+    },
+    {
+      "clip_key": "gen-ch3-0004-358208",
+      "title": "Cozy Cabin Reading Corner ❄️🔥 Firelight Glow & Snow Through the Window",
+      "title_idx": 5,
+      "image_seed": 358208,
+      "loop_seed": 104422,
+      "duration_seconds": 10800.0,
+      "variant": 3,
+      "music_seed": 624,
+      "fire_seed": 1050,
+      "size_bytes": 5668659620,
+      "audio_mean_db": -18.1,
+      "audio_max_db": -4.7,
+      "uploaded_at": "2026-12-25T19:34:12.500353+00:00",
+      "video_id": "X4hceG_C6gk",
+      "publish_at": "2026-12-26T18:20:00+00:00",
+      "publish_time": "18:20",
+      "url": "https://youtu.be/X4hceG_C6gk"
     }
   ]
 }
