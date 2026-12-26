@@ -75,6 +75,25 @@
       "publish_at": "2026-12-26T18:10:00+00:00",
       "publish_time": "18:10",
       "url": "https://youtu.be/ryLZcrxPYr0"
+    },
+    {
+      "clip_key": "gen-ch2-0005-261398",
+      "title": "Cozy Snowy Chalet Living Room ❄️🔥 Crackling Fire & Soft Calm Music",
+      "title_idx": 5,
+      "image_seed": 261398,
+      "loop_seed": 103321,
+      "duration_seconds": 10800.0,
+      "variant": 4,
+      "music_seed": 530,
+      "fire_seed": 1026,
+      "size_bytes": 5834080102,
+      "audio_mean_db": -17.9,
+      "audio_max_db": -4.7,
+      "uploaded_at": "2026-12-26T18:36:15.820102+00:00",
+      "video_id": "6NxlmWpURjs",
+      "publish_at": "2026-12-27T18:10:00+00:00",
+      "publish_time": "18:10",
+      "url": "https://youtu.be/6NxlmWpURjs"
     }
   ]
 }
