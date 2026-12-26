@@ -75,6 +75,25 @@
       "publish_at": "2026-12-26T18:00:00+00:00",
       "publish_time": "18:00",
       "url": "https://youtu.be/uuk0MI9A1vs"
+    },
+    {
+      "clip_key": "gen-ch1-0005-156669",
+      "title": "Snowstorm Outside, Fire Crackling Inside ❄️🔥 Cozy Bedroom for Deep Sleep",
+      "title_idx": 4,
+      "image_seed": 156669,
+      "loop_seed": 856734,
+      "duration_seconds": 10800.0,
+      "variant": 4,
+      "music_seed": 429,
+      "fire_seed": 989,
+      "size_bytes": 5606204483,
+      "audio_mean_db": -18.0,
+      "audio_max_db": -4.7,
+      "uploaded_at": "2026-12-26T18:36:41.474547+00:00",
+      "video_id": "i-MGgmugPoM",
+      "publish_at": "2026-12-27T18:00:00+00:00",
+      "publish_time": "18:00",
+      "url": "https://youtu.be/i-MGgmugPoM"
     }
   ]
 }
