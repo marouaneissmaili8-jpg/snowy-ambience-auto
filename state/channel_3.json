@@ -75,6 +75,25 @@
       "publish_at": "2026-12-26T18:20:00+00:00",
       "publish_time": "18:20",
       "url": "https://youtu.be/X4hceG_C6gk"
+    },
+    {
+      "clip_key": "gen-ch3-0005-366127",
+      "title": "Soft Snowfall & Fire Sounds ❄️🔥 Cozy Winter Nook for Sleep & Study",
+      "title_idx": 6,
+      "image_seed": 366127,
+      "loop_seed": 349911,
+      "duration_seconds": 5400.0,
+      "variant": 4,
+      "music_seed": 631,
+      "fire_seed": 1063,
+      "size_bytes": 2870851080,
+      "audio_mean_db": -17.9,
+      "audio_max_db": -4.5,
+      "uploaded_at": "2026-12-26T18:35:17.703153+00:00",
+      "video_id": "TDCrFwdy2rI",
+      "publish_at": "2026-12-27T18:20:00+00:00",
+      "publish_time": "18:20",
+      "url": "https://youtu.be/TDCrFwdy2rI"
     }
   ]
 }
