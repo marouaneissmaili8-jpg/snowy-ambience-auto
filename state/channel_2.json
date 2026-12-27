@@ -94,6 +94,25 @@
       "publish_at": "2026-12-27T18:10:00+00:00",
       "publish_time": "18:10",
       "url": "https://youtu.be/6NxlmWpURjs"
+    },
+    {
+      "clip_key": "gen-ch2-0006-269317",
+      "title": "Snowy A-Frame Cabin Ambience ❄️🔥 Fireplace Glow & Falling Snow for Deep Sleep",
+      "title_idx": 6,
+      "image_seed": 269317,
+      "loop_seed": 348810,
+      "duration_seconds": 5400.0,
+      "variant": 5,
+      "music_seed": 537,
+      "fire_seed": 1039,
+      "size_bytes": 2895840539,
+      "audio_mean_db": -18.1,
+      "audio_max_db": -4.7,
+      "uploaded_at": "2026-12-27T18:41:30.530144+00:00",
+      "video_id": "e022B-Qjq7Y",
+      "publish_at": "2026-12-28T18:10:00+00:00",
+      "publish_time": "18:10",
+      "url": "https://youtu.be/e022B-Qjq7Y"
     }
   ]
 }
