@@ -94,6 +94,25 @@
       "publish_at": "2026-12-27T18:20:00+00:00",
       "publish_time": "18:20",
       "url": "https://youtu.be/TDCrFwdy2rI"
+    },
+    {
+      "clip_key": "gen-ch3-0006-374046",
+      "title": "A Quiet Snowy Evening In ❄️🔥 Warm Fireplace & Calm Reading Ambience",
+      "title_idx": 7,
+      "image_seed": 374046,
+      "loop_seed": 595400,
+      "duration_seconds": 10800.0,
+      "variant": 5,
+      "music_seed": 638,
+      "fire_seed": 1076,
+      "size_bytes": 5548840628,
+      "audio_mean_db": -17.9,
+      "audio_max_db": -4.7,
+      "uploaded_at": "2026-12-27T18:42:13.899594+00:00",
+      "video_id": "xvrmODDKYU0",
+      "publish_at": "2026-12-28T18:20:00+00:00",
+      "publish_time": "18:20",
+      "url": "https://youtu.be/xvrmODDKYU0"
     }
   ]
 }
