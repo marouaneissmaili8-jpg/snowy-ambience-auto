@@ -113,6 +113,25 @@
       "publish_at": "2026-12-28T18:10:00+00:00",
       "publish_time": "18:10",
       "url": "https://youtu.be/e022B-Qjq7Y"
+    },
+    {
+      "clip_key": "gen-ch2-0007-277236",
+      "title": "Cabin Fire & Snowfall ❄️🔥 The Coziest Winter Living Room Ambience",
+      "title_idx": 7,
+      "image_seed": 277236,
+      "loop_seed": 594299,
+      "duration_seconds": 10800.0,
+      "variant": 6,
+      "music_seed": 544,
+      "fire_seed": 1052,
+      "size_bytes": 5614727947,
+      "audio_mean_db": -17.9,
+      "audio_max_db": -4.7,
+      "uploaded_at": "2026-12-28T23:38:19.837896+00:00",
+      "video_id": "sWRx8bEdDUs",
+      "publish_at": "2026-12-29T18:10:00+00:00",
+      "publish_time": "18:10",
+      "url": "https://youtu.be/sWRx8bEdDUs"
     }
   ]
 }
