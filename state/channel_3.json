@@ -113,6 +113,25 @@
       "publish_at": "2026-12-28T18:20:00+00:00",
       "publish_time": "18:20",
       "url": "https://youtu.be/xvrmODDKYU0"
+    },
+    {
+      "clip_key": "gen-ch3-0007-381965",
+      "title": "Blush Hearth Winter Night ❄️🔥 Snowy Window, Soft Music & Fire Crackle",
+      "title_idx": 8,
+      "image_seed": 381965,
+      "loop_seed": 840889,
+      "duration_seconds": 10800.0,
+      "variant": 6,
+      "music_seed": 645,
+      "fire_seed": 1089,
+      "size_bytes": 5749756990,
+      "audio_mean_db": -18.0,
+      "audio_max_db": -4.7,
+      "uploaded_at": "2026-12-28T23:38:22.444107+00:00",
+      "video_id": "AHonUHzaKd4",
+      "publish_at": "2026-12-29T18:20:00+00:00",
+      "publish_time": "18:20",
+      "url": "https://youtu.be/AHonUHzaKd4"
     }
   ]
 }
