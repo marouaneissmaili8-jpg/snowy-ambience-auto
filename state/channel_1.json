@@ -113,6 +113,25 @@
       "publish_at": "2026-12-28T18:00:00+00:00",
       "publish_time": "18:00",
       "url": "https://youtu.be/Wq6pF_mnFSs"
+    },
+    {
+      "clip_key": "gen-ch1-0007-172507",
+      "title": "Snowy Mountain Cabin Bedroom ❄️🔥 Crackling Hearth & Falling Snow at Night",
+      "title_idx": 6,
+      "image_seed": 172507,
+      "loop_seed": 347709,
+      "duration_seconds": 5400.0,
+      "variant": 6,
+      "music_seed": 443,
+      "fire_seed": 1015,
+      "size_bytes": 2924118856,
+      "audio_mean_db": -17.9,
+      "audio_max_db": -4.5,
+      "uploaded_at": "2026-12-28T23:38:27.519072+00:00",
+      "video_id": "3YfloLHcS-U",
+      "publish_at": "2026-12-29T18:00:00+00:00",
+      "publish_time": "18:00",
+      "url": "https://youtu.be/3YfloLHcS-U"
     }
   ]
 }
