@@ -132,6 +132,25 @@
       "publish_at": "2026-12-29T18:20:00+00:00",
       "publish_time": "18:20",
       "url": "https://youtu.be/AHonUHzaKd4"
+    },
+    {
+      "clip_key": "gen-ch3-0008-389884",
+      "title": "Cozy Snowed-In Nook ❄️🔥 Firelight, Blankets & Falling Snow for Deep Sleep",
+      "title_idx": 9,
+      "image_seed": 389884,
+      "loop_seed": 86375,
+      "duration_seconds": 5400.0,
+      "variant": 7,
+      "music_seed": 652,
+      "fire_seed": 1102,
+      "size_bytes": 2921056371,
+      "audio_mean_db": -18.0,
+      "audio_max_db": -4.7,
+      "uploaded_at": "2026-12-29T21:03:02.557628+00:00",
+      "video_id": "IfpqivcyvNU",
+      "publish_at": "2026-12-30T18:20:00+00:00",
+      "publish_time": "18:20",
+      "url": "https://youtu.be/IfpqivcyvNU"
     }
   ]
 }
