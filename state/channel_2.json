@@ -132,6 +132,25 @@
       "publish_at": "2026-12-29T18:10:00+00:00",
       "publish_time": "18:10",
       "url": "https://youtu.be/sWRx8bEdDUs"
+    },
+    {
+      "clip_key": "gen-ch2-0008-285155",
+      "title": "Snowed-In Living Room ❄️🔥 Warm Fireplace, Falling Snow & Relaxing Sounds",
+      "title_idx": 8,
+      "image_seed": 285155,
+      "loop_seed": 839788,
+      "duration_seconds": 10800.0,
+      "variant": 7,
+      "music_seed": 551,
+      "fire_seed": 1065,
+      "size_bytes": 5591942363,
+      "audio_mean_db": -17.9,
+      "audio_max_db": -4.7,
+      "uploaded_at": "2026-12-29T21:05:27.061979+00:00",
+      "video_id": "1sd0uDiXM_0",
+      "publish_at": "2026-12-30T18:10:00+00:00",
+      "publish_time": "18:10",
+      "url": "https://youtu.be/1sd0uDiXM_0"
     }
   ]
 }
