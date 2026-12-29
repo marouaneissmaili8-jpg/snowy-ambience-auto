@@ -132,6 +132,25 @@
       "publish_at": "2026-12-29T18:00:00+00:00",
       "publish_time": "18:00",
       "url": "https://youtu.be/3YfloLHcS-U"
+    },
+    {
+      "clip_key": "gen-ch1-0008-180426",
+      "title": "The Coziest Snowy Bedroom ❄️🔥 Fire Sounds, Soft Music & Falling Snow",
+      "title_idx": 7,
+      "image_seed": 180426,
+      "loop_seed": 593198,
+      "duration_seconds": 10800.0,
+      "variant": 7,
+      "music_seed": 450,
+      "fire_seed": 1028,
+      "size_bytes": 5734269093,
+      "audio_mean_db": -18.0,
+      "audio_max_db": -4.7,
+      "uploaded_at": "2026-12-29T21:05:17.385507+00:00",
+      "video_id": "OZgAziHkzrs",
+      "publish_at": "2026-12-30T18:00:00+00:00",
+      "publish_time": "18:00",
+      "url": "https://youtu.be/OZgAziHkzrs"
     }
   ]
 }
