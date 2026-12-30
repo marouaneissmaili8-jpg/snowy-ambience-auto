@@ -151,6 +151,25 @@
       "publish_at": "2026-12-30T18:20:00+00:00",
       "publish_time": "18:20",
       "url": "https://youtu.be/IfpqivcyvNU"
+    },
+    {
+      "clip_key": "gen-ch3-0009-397803",
+      "title": "Cozy Snowy Reading Nook ❄️🔥 Falling Snow & Crackling Fire for Deep Sleep",
+      "title_idx": 0,
+      "image_seed": 397803,
+      "loop_seed": 331864,
+      "duration_seconds": 10800.0,
+      "variant": 8,
+      "music_seed": 659,
+      "fire_seed": 1115,
+      "size_bytes": 5543873951,
+      "audio_mean_db": -18.2,
+      "audio_max_db": -4.6,
+      "uploaded_at": "2026-12-30T23:37:28.481822+00:00",
+      "video_id": "ZnWKM8A_VEY",
+      "publish_at": "2026-12-31T18:20:00+00:00",
+      "publish_time": "18:20",
+      "url": "https://youtu.be/ZnWKM8A_VEY"
     }
   ]
 }
