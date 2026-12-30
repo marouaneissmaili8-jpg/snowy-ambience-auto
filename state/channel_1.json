@@ -151,6 +151,25 @@
       "publish_at": "2026-12-30T18:00:00+00:00",
       "publish_time": "18:00",
       "url": "https://youtu.be/OZgAziHkzrs"
+    },
+    {
+      "clip_key": "gen-ch1-0009-188345",
+      "title": "Sleep to Snowfall & Firelight ❄️🔥 Cozy Winter Bedroom Ambience",
+      "title_idx": 8,
+      "image_seed": 188345,
+      "loop_seed": 838687,
+      "duration_seconds": 5400.0,
+      "variant": 8,
+      "music_seed": 457,
+      "fire_seed": 1041,
+      "size_bytes": 2775369839,
+      "audio_mean_db": -18.1,
+      "audio_max_db": -4.6,
+      "uploaded_at": "2026-12-30T23:35:39.265748+00:00",
+      "video_id": "HbsB01cNfmA",
+      "publish_at": "2026-12-31T18:00:00+00:00",
+      "publish_time": "18:00",
+      "url": "https://youtu.be/HbsB01cNfmA"
     }
   ]
 }
