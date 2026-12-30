@@ -151,6 +151,25 @@
       "publish_at": "2026-12-30T18:10:00+00:00",
       "publish_time": "18:10",
       "url": "https://youtu.be/1sd0uDiXM_0"
+    },
+    {
+      "clip_key": "gen-ch2-0009-293074",
+      "title": "Cozy Mountain Cabin Night ❄️🔥 Crackling Fire & Snow Through the Window",
+      "title_idx": 9,
+      "image_seed": 293074,
+      "loop_seed": 85274,
+      "duration_seconds": 5400.0,
+      "variant": 8,
+      "music_seed": 558,
+      "fire_seed": 1078,
+      "size_bytes": 2913978598,
+      "audio_mean_db": -18.1,
+      "audio_max_db": -4.7,
+      "uploaded_at": "2026-12-30T23:36:45.364264+00:00",
+      "video_id": "rwsNa1bQPLs",
+      "publish_at": "2026-12-31T18:10:00+00:00",
+      "publish_time": "18:10",
+      "url": "https://youtu.be/rwsNa1bQPLs"
     }
   ]
 }
