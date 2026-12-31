@@ -170,6 +170,25 @@
       "publish_at": "2026-12-31T18:00:00+00:00",
       "publish_time": "18:00",
       "url": "https://youtu.be/HbsB01cNfmA"
+    },
+    {
+      "clip_key": "gen-ch1-0010-196264",
+      "title": "Snowy Night Bedroom ❄️🔥 Warm Hearth, Gentle Snow & Calm Ambience",
+      "title_idx": 9,
+      "image_seed": 196264,
+      "loop_seed": 84173,
+      "duration_seconds": 10800.0,
+      "variant": 9,
+      "music_seed": 464,
+      "fire_seed": 1054,
+      "size_bytes": 5789767930,
+      "audio_mean_db": -17.8,
+      "audio_max_db": -4.6,
+      "uploaded_at": "2026-12-31T20:49:52.747580+00:00",
+      "video_id": "aXyqlhW0uRk",
+      "publish_at": "2027-01-01T18:00:00+00:00",
+      "publish_time": "18:00",
+      "url": "https://youtu.be/aXyqlhW0uRk"
     }
   ]
 }
