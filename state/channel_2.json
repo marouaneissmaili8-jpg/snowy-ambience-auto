@@ -170,6 +170,25 @@
       "publish_at": "2026-12-31T18:10:00+00:00",
       "publish_time": "18:10",
       "url": "https://youtu.be/rwsNa1bQPLs"
+    },
+    {
+      "clip_key": "gen-ch2-0010-300993",
+      "title": "Cozy Snowy Cabin Living Room ❄️🔥 Crackling Fireplace & Panoramic Falling Snow",
+      "title_idx": 0,
+      "image_seed": 300993,
+      "loop_seed": 330763,
+      "duration_seconds": 10800.0,
+      "variant": 9,
+      "music_seed": 565,
+      "fire_seed": 1091,
+      "size_bytes": 5817701716,
+      "audio_mean_db": -17.8,
+      "audio_max_db": -4.7,
+      "uploaded_at": "2026-12-31T20:49:22.721907+00:00",
+      "video_id": "h4CCUahZDKQ",
+      "publish_at": "2027-01-01T18:10:00+00:00",
+      "publish_time": "18:10",
+      "url": "https://youtu.be/h4CCUahZDKQ"
     }
   ]
 }
