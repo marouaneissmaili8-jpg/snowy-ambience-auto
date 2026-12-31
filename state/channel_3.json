@@ -170,6 +170,25 @@
       "publish_at": "2026-12-31T18:20:00+00:00",
       "publish_time": "18:20",
       "url": "https://youtu.be/ZnWKM8A_VEY"
+    },
+    {
+      "clip_key": "gen-ch3-0010-405722",
+      "title": "Snowy Window Seat & Firelight ❄️🔥 The Coziest Winter Night Ambience",
+      "title_idx": 1,
+      "image_seed": 405722,
+      "loop_seed": 577353,
+      "duration_seconds": 5400.0,
+      "variant": 9,
+      "music_seed": 666,
+      "fire_seed": 1128,
+      "size_bytes": 2886191564,
+      "audio_mean_db": -17.9,
+      "audio_max_db": -4.6,
+      "uploaded_at": "2026-12-31T20:47:59.498585+00:00",
+      "video_id": "t9qBwaXHDTI",
+      "publish_at": "2027-01-01T18:20:00+00:00",
+      "publish_time": "18:20",
+      "url": "https://youtu.be/t9qBwaXHDTI"
     }
   ]
 }
