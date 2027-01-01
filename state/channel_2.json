@@ -189,6 +189,25 @@
       "publish_at": "2027-01-01T18:10:00+00:00",
       "publish_time": "18:10",
       "url": "https://youtu.be/h4CCUahZDKQ"
+    },
+    {
+      "clip_key": "gen-ch2-0011-308912",
+      "title": "Snowed-In Cabin Ambience ❄️🔥 Warm Fire, Soft Snowfall & Deep Sleep Sounds",
+      "title_idx": 1,
+      "image_seed": 308912,
+      "loop_seed": 576252,
+      "duration_seconds": 5400.0,
+      "variant": 10,
+      "music_seed": 572,
+      "fire_seed": 1104,
+      "size_bytes": 2760609920,
+      "audio_mean_db": -18.1,
+      "audio_max_db": -4.7,
+      "uploaded_at": "2027-01-01T21:08:23.624584+00:00",
+      "video_id": "mJTclmMYly4",
+      "publish_at": "2027-01-02T18:10:00+00:00",
+      "publish_time": "18:10",
+      "url": "https://youtu.be/mJTclmMYly4"
     }
   ]
 }
